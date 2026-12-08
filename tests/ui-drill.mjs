@@ -3341,7 +3341,7 @@ await page.setViewportSize({ width: 1280, height: 900 });
 // The delete section (issue #57): the first press opens the
 // dialog (issue #99 — the confirm lives in the dialog now,
 // not in a box expanding on the page), the note names what
-// goes and the backups' 14 days, and the act waits for DELETE
+// goes and the backups' rotation, and the act waits for DELETE
 // typed in full inside the dialog. Cancel stands it
 // down — the real deletion is the phone walk at the end.
 await page.click("#account-delete-btn");
@@ -3350,8 +3350,8 @@ const inPageConfirmCount = await page.locator("#account-delete-confirm").count()
 check("#99: account delete asks in a dialog — no confirm box remains on the page",
   inPageConfirmCount === 0, "in-page confirms in the DOM: " + inPageConfirmCount);
 const deleteNote = await page.locator("#account-delete-note").textContent();
-check("#57: the delete confirm names what goes, and the backups' 14 days",
-  /boards/.test(deleteNote || "") && /14 days/.test(deleteNote || ""), (deleteNote || "").slice(0, 90));
+check("#57: the delete confirm names what goes, and the backups' rotation",
+  /boards/.test(deleteNote || "") && /90 days/.test(deleteNote || ""), (deleteNote || "").slice(0, 90));
 const confirmStartsDisabled = await page.isDisabled("#account-delete-confirm-btn");
 await page.fill("#account-delete-type", "DELET");
 const confirmStillDisabled = await page.isDisabled("#account-delete-confirm-btn");
