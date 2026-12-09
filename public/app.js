@@ -23,7 +23,7 @@
 // paints (see bootLoad). The deploy fails when the stamps differ,
 // so they can only ever disagree in a browser still holding an
 // older copy of this file — which is the case the reload cures.
-var BUILD_ID = "r2026-11-16-4";
+var BUILD_ID = "r2026-12-08-5";
 
 // Label colours are stored as palette ids. The person picks from this
 // palette in Settings and each card chip paints itself from it. Each
@@ -9657,7 +9657,7 @@ function init() {
       note.textContent = "This deletes your " + boards + (boards === 1 ? " board" : " boards") +
         " and " + cards + (cards === 1 ? " card" : " cards") +
         ", with every step, link and comment on them, and all your agent keys. It cannot be undone." +
-        " Copies inside the nightly backups age out within 14 days.";
+        " Copies inside the nightly backups age out as the backups rotate, within 90 days at the longest.";
     }
     if (type) type.value = "";
     if (confirmBtn) confirmBtn.disabled = true;
